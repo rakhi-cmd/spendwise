@@ -1,11 +1,7 @@
 @charset "UTF-8";
-/* =========================================================
-   SPENDWISE - CATEGORY MANAGEMENT
-   ========================================================= */
+/* ============= SPENDWISE - CATEGORY MANAGEMENT ============= */
 
-/* =========================================================
-   PAGE HEADER
-   ========================================================= */
+/* ============== PAGE HEADER =============== */
 .categories-page-title {
 	margin: 0;
 	color: #1f2937;
@@ -23,9 +19,7 @@
 	font-size: 0.82rem;
 }
 
-/* =========================================================
-   SUMMARY CARDS
-   ========================================================= */
+/* ============= SUMMARY CARDS ========== */
 .category-summary-card {
 	min-height: 110px;
 	padding: 18px 20px;
@@ -99,9 +93,7 @@
 	color: #ea580c;
 }
 
-/* =========================================================
-   MANAGEMENT CARD
-   ========================================================= */
+/* =============== MANAGEMENT CARD ================= */
 .management-card {
 	background: #ffffff;
 	border: 1px solid #e8ebf0;
@@ -109,9 +101,7 @@
 	overflow: hidden;
 }
 
-/* =========================================================
-   CARD HEADER
-   ========================================================= */
+/* =============== CARD HEADER ================= */
 .management-card-header {
 	min-height: 76px;
 	padding: 18px 22px;
@@ -673,4 +663,57 @@
 	.category-modal .modal-body {
 		padding: 18px;
 	}
+}
+
+/* Category table container */
+.category-table-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Shared column layout */
+.category-table {
+    width: 100%;
+    min-width: 850px;
+    margin-bottom: 0;
+    table-layout: fixed;
+}
+
+/* Fixed header */
+.category-table-container > .category-table {
+    margin-bottom: 0;
+}
+
+.category-table-container > .category-table thead th {
+    padding: 14px 20px;
+    background: #fafbfc;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Scroll only category rows */
+.category-table-body {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* Scrollbar appearance */
+.category-table-body::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.category-table-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.category-table-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+}
+
+.category-table-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }

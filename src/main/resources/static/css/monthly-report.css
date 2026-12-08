@@ -344,3 +344,48 @@
 .mr-table-scroll::-webkit-scrollbar-thumb:hover {
     background: #888;
 }
+
+/* Header actions */
+.mr-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Export buttons */
+.mr-export-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mr-export-actions .btn {
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .mr-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .mr-header-actions {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .mr-export-actions {
+        width: 100%;
+    }
+
+    .mr-export-actions .btn {
+        flex: 1;
+    }
+}

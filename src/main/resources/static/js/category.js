@@ -279,3 +279,39 @@ $(document).on("click", ".add-subcategory-btn", function() {
 			}
 		});
 	}
+	
+	$("#categorySearch").on("input", function(){
+		const searchText = $(this).val().trim().toLowerCase();
+		let resultFound = false;
+		$(".category-table-body .category-data-row").each(function () {
+			const categoryRow = $(this);
+			const categoryId = categoryRow.data("category-id");
+			// Find the corresponding subcategory row
+			const subcategoryRow = $(
+				'.category-table-body .subcategory-data-row[data-category-id="' +
+				categoryId + '"]'
+			);
+			// Combine category and subcategory text
+			const categoryText = categoryRow.text().toLowerCase();
+			const subcategoryText = subcategoryRow.length
+				? subcategoryRow.text().toLowerCase()
+				: "";
+
+			const searchableText = categoryText + " " + subcategoryText;
+			const isMatch = searchableText.includes(searchText);
+			
+			if(isMatch){
+				resultFound = true;
+			}
+			// Show or hide the category row
+			categoryRow.toggle(isMatch);
+
+			// Show or hide its associated subcategory row
+			if (subcategoryRow.length) {
+				subcategoryRow.toggle(isMatch);
+			}
+
+		});
+		// Display message when no results are found
+		$("#noSearchResults").toggle(!resultFound);
+	});

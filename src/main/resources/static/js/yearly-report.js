@@ -307,6 +307,21 @@
 		    renderReport([], year);
 		});
 	}
+	// Export the yearly report as PDF.
+	document.getElementById("exportYearlyPdf")?.addEventListener("click", function() {
+
+	    const selectedYear = Number(yearSelect.value);
+
+	    if (!selectedYear) {
+	        message.textContent = "Please select a valid year.";
+	        message.className = "report-message is-visible is-error";
+	        return;
+	    }
+
+	    const url = new URL(REPORT_API_URL + "/export/pdf", window.location.href);
+	    url.searchParams.set("year", selectedYear);
+	    window.location.href = url.toString();
+	});
 	// Initialize the report when the year changes or the page loads.
 	yearSelect.addEventListener("change", initializeYearlyReport);
 	initializeYearlyReport();

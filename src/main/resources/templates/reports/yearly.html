@@ -34,6 +34,15 @@
 								th:value="${y}" th:text="${y}"
 								th:selected="${y == T(java.time.Year).now().getValue()}">2026</option>
 						</select>
+						<div class="year-export-buttons">
+							<button type="button" id="exportYearlyPdf" class="btn btn-danger">
+								<i class="bi bi-file-earmark-pdf"></i> Export PDF
+							</button>
+							<button type="button" id="exportYearlyExcel" class="btn btn-success">
+								<i class="bi bi-file-earmark-excel"></i> Export Excel
+							</button>
+
+						</div>
 					</div>
 				</section>
 

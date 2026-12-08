@@ -129,139 +129,147 @@
 							</div>
 						</div>
 						<!-- Category Table -->
-						<div class="table-responsive">
+						<div class="category-table-container">
+							<!-- Fixed table header -->
 							<table class="table category-table">
 								<thead>
 									<tr>
 										<th>Category</th>
 										<th>Description</th>
-										<th class="text-center">Sub-Categories</th>
+										<th class="text-center">Subcategories</th>
 										<th class="text-center">Status</th>
 										<th class="text-center">Actions</th>
 									</tr>
 								</thead>
-								<tbody>
-									<tr th:if="${categories == null || #lists.isEmpty(categories)}">
-										<td colspan="5" class="text-center py-4">
-											<div class="empty-category-state">
-												<i class="bi bi-folder2-open"></i>
-												<div class="mt-2">
-													<strong>No categories found</strong>
-												</div>
-												<small class="text-muted"> Add a category to start
-													managing your expense categories. </small>
-											</div>
-										</td>
-									</tr>
-									<!-- ==============CATEGORIES AVAILABLE ================= -->
-									<th:block th:if="${categories != null && !#lists.isEmpty(categories)}">
-										<!-- =================CATEGORY LOOP================ -->
-										<th:block th:each="category, stat : ${categories}">
-											<!-- =========== CATEGORY ROW ========= -->
-											<tr>
-												<td>
-													<div class="category-name-wrapper">
-														<div class="category-row-icon food-icon">
-															<span th:text="${stat.count}"></span>
-														</div>
-														<div>
-															<strong th:text="${category.name}"> </strong> <small>
-																Created 
-																<span th:if="${category.createdDateTime != null}"
-																th:text="${#dates.format(category.createdDateTime, 'dd MMM yyyy')}">
-																</span>
-															</small>
-														</div>
+							</table>
+							<!-- Scrollable category rows -->
+							<div class="category-table-body">
+								<table class="table category-table">
+									<tbody>
+										<tr th:if="${categories == null || #lists.isEmpty(categories)}">
+											<td colspan="5" class="text-center py-4">
+												<div class="empty-category-state">
+													<i class="bi bi-folder2-open"></i>
+													<div class="mt-2">
+														<strong>No categories found</strong>
 													</div>
-												</td>
-												<td>
-													<span class="category-description" th:text="${category.description}"> </span>
-												</td>
-												<td class="text-center">
+													<small class="text-muted"> Add a category to start
+														managing your expense categories. </small>
+												</div>
+											</td>
+										</tr>
+										<!-- ==============CATEGORIES AVAILABLE ================= -->
+										<th:block th:if="${categories != null && !#lists.isEmpty(categories)}">
+											<!-- =================CATEGORY LOOP================ -->
+											<th:block th:each="category, stat : ${categories}">
+												<!-- =========== CATEGORY ROW ========= -->
+												<tr class="category-data-row" th:attr="data-category-id=${category.categoryId}">
+													<td>
+														<div class="category-name-wrapper">
+															<div class="category-row-icon food-icon">
+																<span th:text="${stat.count}"></span>
+															</div>
+															<div>
+																<strong th:text="${category.name}"> </strong> <small>
+																	Created <span
+																	th:if="${category.createdDateTime != null}"
+																	th:text="${#dates.format(category.createdDateTime, 'dd MMM yyyy')}">
+																</span>
+																</small>
+															</div>
+														</div>
+													</td>
+													<td>
+														<span class="category-description" th:text="${category.description}"></span>
+													</td>
+													<td class="text-center">
 													<span class="subcategory-count"
 														th:text="${category.subcategories != null ? #lists.size(category.subcategories) : 0}">
 													</span> 
 													<!-- View only when subcategories exist -->
-													<button type="button" class="btn-view-subcategories"
-														th:if="${category.subcategories != null && !#lists.isEmpty(category.subcategories)}"
-														data-bs-toggle="collapse"
-														th:attr="data-bs-target='#subcategories-' + ${category.categoryId}">
-														View
-													</button> 
-													<!-- Add Subcategory -->
-													<button type="button"
-														class="btn btn-sm btn-primary add-subcategory-btn"
-														th:data-category-id="${category.categoryId}"
-														th:data-category-name="${category.name}">
-														<i class="bi bi-plus-circle"></i> Add
-													</button>
-												</td>
-												<td class="text-center">
-													<span class="status-badge active" th:if="${category.status}"> 
-														<span></span> Active
-													</span> 
-													<!-- Inactive --> 
-													<span class="status-badge inactive" th:unless="${category.status}"> <span></span> Inactive </span>
-												</td>
-												<td>
-													<div class="category-actions">
-														<button type="button" class="category-action edit"
-															data-bs-toggle="modal"
-															data-bs-target="#editCategoryModal" title="Edit"
-															th:attr="data-category-id=${category.categoryId}"
-															th:onclick="'getCategory('+${category.categoryId}+')'">
-															<i class="bi bi-pencil"></i>
-														</button>
+														<button type="button" class="btn-view-subcategories"
+															th:if="${category.subcategories != null && !#lists.isEmpty(category.subcategories)}"
+															data-bs-toggle="collapse"
+															th:attr="data-bs-target='#subcategories-' + ${category.categoryId}">
+															View</button> <!-- Add Subcategory -->
+														<button type="button"
+															class="btn btn-sm btn-primary add-subcategory-btn"
+															th:data-category-id="${category.categoryId}"
+															th:data-category-name="${category.name}">
+															<i class="bi bi-plus-circle"></i> Add
+														</button></td>
+													<td class="text-center">
+														<span class="status-badge active" th:if="${category.status}">
+																<span></span> Active
+														</span> 
+														<!-- Inactive --> 
+														<span class="status-badge inactive" th:unless="${category.status}"> 
+															<span></span> Inactive
+														</span>
+													</td>
+													<td>
+														<div class="category-actions">
+															<button type="button" class="category-action edit"
+																data-bs-toggle="modal"
+																data-bs-target="#editCategoryModal" title="Edit"
+																th:attr="data-category-id=${category.categoryId}"
+																th:onclick="'getCategory('+${category.categoryId}+')'">
+																<i class="bi bi-pencil"></i>
+															</button>
 
 
-														<button type="button" class="category-action deactivate"
-															data-bs-toggle="modal"
-															data-bs-target="#statusCategoryModal"
-															th:attr="data-category-id=${category.categoryId}"
-															title="Change Status">
-															<i class="bi bi-pause-circle"></i>
-														</button>
-													</div>
-												</td>
-											</tr>
-											<!-- ============ SUBCATEGORY COLLAPSE ROW ========= -->
-											<tr th:if="${category.subcategories != null && !#lists.isEmpty(category.subcategories)}">
-												<td colspan="5" class="p-0">
-													<div class="collapse" th:id="'subcategories-' + ${category.categoryId}">
-														<div class="subcategory-container">
-															<!-- =============== SUBCATEGORY HEADER ============== -->
-															<div class="subcategory-header">
-																<strong> 
-																	<span th:text="${category.name}"> </span> Subcategories
-																</strong>
-															</div>
-															<!-- =============SUBCATEGORY LIST ================ -->
-															<div class="subcategory-grid">
-																<div class="subcategory-item" th:each="subcategory : ${category.subcategories}">
-																	<!-- Name + Description -->
-																	<div>
-																		<strong th:text="${subcategory.name}"> </strong> 
-																		<small th:text="${subcategory.description}"></small>
-																	</div>
-																	<!-- Actions -->
-																	<div class="subcategory-item-actions">
-																		<!-- Active -->
-																		<span class="status-badge active small-status"
-																			th:if="${subcategory.status}"> Active </span>
-																		<!-- Inactive -->
-																		<span class="status-badge inactive small-status"
-																			th:unless="${subcategory.status}"> Inactive </span>
-																		<!-- Edit -->
-																		<button type="button" class="subcategory-action"
-																			data-bs-toggle="modal"
-																			data-bs-target="#editSubcategoryModal"
-																			th:attr="data-subcategory-id=${subcategory.subCategoryId}"
-																			title="Edit" 
-																			th:onclick="'getSubcategoryData('+${subcategory.subCategoryId}+')'">
-																			<i class="bi bi-pencil"></i>
-																		</button>
-																		<!-- Change Status -->
-																		<!-- <button type="button"
+															<button type="button" class="category-action deactivate"
+																data-bs-toggle="modal"
+																data-bs-target="#statusCategoryModal"
+																th:attr="data-category-id=${category.categoryId}"
+																title="Change Status">
+																<i class="bi bi-pause-circle"></i>
+															</button>
+														</div>
+													</td>
+												</tr>
+												<!-- ============ SUBCATEGORY COLLAPSE ROW ========= -->
+												<tr class="subcategory-data-row"
+													th:if="${category.subcategories != null && !#lists.isEmpty(category.subcategories)}"
+													th:attr="data-category-id=${category.categoryId}">
+													<td colspan="5" class="p-0">
+														<div class="collapse"
+															th:id="'subcategories-' + ${category.categoryId}">
+															<div class="subcategory-container">
+																<!-- =============== SUBCATEGORY HEADER ============== -->
+																<div class="subcategory-header">
+																	<strong> <span th:text="${category.name}">
+																	</span> Subcategories
+																	</strong>
+																</div>
+																<!-- =============SUBCATEGORY LIST ================ -->
+																<div class="subcategory-grid">
+																	<div class="subcategory-item"
+																		th:each="subcategory : ${category.subcategories}">
+																		<!-- Name + Description -->
+																		<div>
+																			<strong th:text="${subcategory.name}"> </strong> <small
+																				th:text="${subcategory.description}"></small>
+																		</div>
+																		<!-- Actions -->
+																		<div class="subcategory-item-actions">
+																			<!-- Active -->
+																			<span class="status-badge active small-status"
+																				th:if="${subcategory.status}"> Active </span>
+																			<!-- Inactive -->
+																			<span class="status-badge inactive small-status"
+																				th:unless="${subcategory.status}"> Inactive </span>
+																			<!-- Edit -->
+																			<button type="button" class="subcategory-action"
+																				data-bs-toggle="modal"
+																				data-bs-target="#editSubcategoryModal"
+																				th:attr="data-subcategory-id=${subcategory.subCategoryId}"
+																				title="Edit"
+																				th:onclick="'getSubcategoryData('+${subcategory.subCategoryId}+')'">
+																				<i class="bi bi-pencil"></i>
+																			</button>
+																			<!-- Change Status -->
+																			<!-- <button type="button"
 																			class="subcategory-action deactivate"
 																			data-bs-toggle="modal"
 																			data-bs-target="#statusSubcategoryModal"
@@ -269,19 +277,23 @@
 																			title="Change Status">
 																			<i class="bi bi-pause"></i>
 																		</button>-->
+																		</div>
 																	</div>
 																</div>
 															</div>
 														</div>
-													</div>
-												</td>
-											</tr>
+													</td>
+												</tr>
+											</th:block>
 										</th:block>
-									</th:block>
-								</tbody>
-							</table>
+									</tbody>
+								</table>
+								<!-- No search results message -->
+								<div id="noSearchResults" class="text-center py-4 text-muted" style="display: none;">
+									<i class="bi bi-search fs-4 d-block mb-2"></i> <strong>No search result found</strong>
+								</div>
+							</div>
 						</div>
-					</div>
 				</div>
 			</div>
 		</main>

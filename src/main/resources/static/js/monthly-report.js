@@ -247,6 +247,17 @@
 			load();
 		});
 		$('#expenseSearch').on('input', renderTable);
+		// PDF Export
+		$('#exportPdfBtn').on('click', function() {
+			debugger
+			const url = API_URL + '/export/pdf'
+				+ '?month=' + state.month
+				+ '&year=' + state.year;
+
+			window.location.href = url;
+		});
 		load();
 	});
 })(jQuery);
+
+

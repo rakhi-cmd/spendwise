@@ -23,13 +23,27 @@
 					<div class="mr-header">
 						<div>
 							<p class="eyebrow">SPENDWISE MONTHLY ANALYTICS</p>
-							<h1 class="expense-title"><i class="bi bi-bar-chart-line-fill"></i>&nbsp;Monthly Expense Report</h1>
+							<h1 class="expense-title">
+								<i class="bi bi-bar-chart-line-fill"></i>&nbsp; Monthly Expense Report
+							</h1>
 							<p class="mr-subtitle">Where your money went this month.</p>
 						</div>
-						<div class="mr-stepper">
-							<button type="button" id="prevMonth" aria-label="Previous month">&#8249;</button>
-							<span id="monthLabel">Month Year</span>
-							<button type="button" id="nextMonth" aria-label="Next month">&#8250;</button>
+						<div class="mr-header-actions">
+							<!-- Month Navigation -->
+							<div class="mr-stepper">
+								<button type="button" id="prevMonth" aria-label="Previous month">&#8249;</button>
+								<span id="monthLabel">Month Year</span>
+								<button type="button" id="nextMonth" aria-label="Next month">&#8250;</button>
+							</div>
+							<!-- Export Buttons -->
+							<div class="mr-export-actions">
+								<button type="button" id="exportPdfBtn" class="btn btn-danger">
+									<i class="bi bi-file-earmark-pdf"></i> Export PDF
+								</button>
+								<button type="button" id="exportExcelBtn" class="btn btn-success">
+									<i class="bi bi-file-earmark-excel"></i> Export Excel
+								</button>
+							</div>
 						</div>
 					</div>
 					<div id="reportStatus" class="alert alert-danger d-none" role="alert"></div>
